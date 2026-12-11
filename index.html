@@ -200,7 +200,14 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: .1em 0 .22em;
   }
   .fut .rule { height: .11em; background: var(--fg); opacity: .35; margin: 0 .5em .5em; }
-  .fut .stats { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; }
+  .films { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.2rem; }
+  .films figure { margin: 0; background: #123d31; border: 2px solid #f4c95d; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .films video { display: block; width: 100%; aspect-ratio: 16/9; background: #000; }
+  .films figcaption { padding: .7rem 1rem; font-weight: 700; color: #fff8ec; }
+  .films .voce { display:block; margin:.6rem 1rem 0; padding:.45rem .9rem; border:3px solid #f4c95d; border-radius:999px; background:#0b2a22; color:#fff8ec; font-weight:700; cursor:pointer; }
+  .films .voce[aria-pressed="true"] { background:#f4c95d; color:#2a1a05; }
+  .filmintro { margin: 0 0 1rem; }
+  .fut .stats { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
   .fut .stats b { display: block; font: 800 1.15em/1 var(--display); font-variant-numeric: tabular-nums; }
   .fut .stats i { display: block; font: 700 .64em/1.3 var(--display); font-style: normal; letter-spacing: .07em; opacity: .75; }
 
@@ -389,7 +396,7 @@
   .sc .info { padding: .5em .7em .7em; }
   .sc .nm { text-align: center; font: italic 800 1.5em/1 var(--display); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sc .sub { text-align: center; font: 700 .68em/1 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); margin: .35em 0 .6em; }
-  .sc .stats { display: grid; grid-template-columns: repeat(6, 1fr); text-align: center; border-top: 1px solid var(--line); padding-top: .5em; }
+  .sc .stats { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; border-top: 1px solid var(--line); padding-top: .5em; }
   .sc .stats b { display: block; font: 800 1.1em/1 var(--display); font-variant-numeric: tabular-nums; }
   .sc .stats i { display: block; font: 700 .62em/1.3 var(--display); font-style: normal; letter-spacing: .07em; color: var(--muted); }
   @media (prefers-reduced-motion: no-preference) {
@@ -457,7 +464,7 @@
       <a class="lnk" href="#podio">Podio</a>
       <a class="lnk" href="#classifica">Classifica</a>
       <a class="lnk" href="#giochi">Giochi</a>
-      <a class="lnk" href="#storia">La storia</a>
+      <a class="lnk" href="#filmini">I filmini</a>
     </div>
   </div>
 </nav>
@@ -523,9 +530,15 @@
     <div class="games" id="games"></div>
   </section>
 
-  <section id="storia" aria-labelledby="storyTitle">
-    <h2 id="storyTitle">La storia</h2>
-    <div id="storiaBox"></div>
+  <section id="filmini" aria-labelledby="filmTitle">
+    <h2 id="filmTitle">I filmini</h2>
+    <p class="filmintro">Le quattro storie scritte a staffetta dai colleghi, diventate piccoli film.</p>
+    <div class="films">
+      <figure><video controls preload="metadata" playsinline data-film="1" src="film-1.mp4"></video><button class="voce" type="button" data-film="1">🔊 Voce narrante</button><figcaption>Il pub di Dublino</figcaption></figure>
+      <figure><video controls preload="metadata" playsinline data-film="2" src="film-2.mp4"></video><button class="voce" type="button" data-film="2">🔊 Voce narrante</button><figcaption>Paloma</figcaption></figure>
+      <figure><video controls preload="metadata" playsinline data-film="3" src="film-3.mp4"></video><button class="voce" type="button" data-film="3">🔊 Voce narrante</button><figcaption>Faccia d’angelo</figcaption></figure>
+      <figure><video controls preload="metadata" playsinline data-film="4" src="film-4.mp4"></video><button class="voce" type="button" data-film="4">🔊 Voce narrante</button><figcaption>L’ombrello chiuso</figcaption></figure>
+    </div>
   </section>
 </main>
 
@@ -540,7 +553,7 @@
    ===================================================================== */
 const CONFIG = {
   sottotitolo: "Classifica generale",
-  aggiornamento: "4 dicembre 2026",      // es. "11 novembre 2026" (lascia vuoto per nasconderlo)
+  aggiornamento: "10 dicembre 2026",      // es. "11 novembre 2026" (lascia vuoto per nasconderlo)
   premiazione: "Incoronazione del vincitore venerdì 11 dicembre",
   storia: {
     url: "https://script.google.com/macros/s/AKfycbxHoqtYmyP_j2uEPYAFO9emwWK7kXJ9eIrYTcEnDLyX2XZcHhAqRTEzyBnjl-40_2e8aQ/exec",                                   // indirizzo dell'app web Google (si incolla dopo la distribuzione)
@@ -598,6 +611,13 @@ const GIORNATE = [
     regole: [], punti: []
   },
   {
+    nome: "La storia",
+    giocato: true,
+    quando: "Giovedì 10 dicembre",
+    intro: "Quattro storie scritte a staffetta dai colleghi: 10 punti a chiunque abbia scritto un pezzo. I filmini sono nella sezione dedicata.",
+    regole: [], punti: []
+  },
+  {
     nome: "FINALISSIMA!",
     giocato: false,
     quando: "Venerdì 11 dicembre · Solo in presenza",
@@ -609,30 +629,30 @@ const GIORNATE = [
 ];
 
 const PARTECIPANTI = [
-  ["Cilia", [7, 31, 48, 53, 0, null]],
-  ["Clizia", [7, 12, 33, 45, 23, null]],
-  ["Crucitti", [16, 18, 54, 0, 0, null]],
-  ["Edo", [0, 0, 0, 0, 0, null]],
-  ["Federica Uccella", [0, 0, 39, 0, 0, null]],
-  ["Fiorucci", [2, 30, 0, 55, 7, null]],
-  ["Francesco de Mayda", [0, 0, 48, 39, 23, null]],
-  ["Iacopo", [0, 0, 0, 0, 0, null]],
-  ["Mirabile", [0, 15, 42, 41, 0, null]],
-  ["Nancy", [5, 56, 30, 43, 0, null]],
-  ["Papetti", [0, 43, 51, 54, 58, null]],
-  ["Pavin", [3, 13, 33, 0, 0, null]],
-  ["Peditto", [11, 45, 45, 43, 0, null]],
-  ["Pinto", [2, 7, 42, 47, 11, null]],
-  ["Pomer", [2, 22, 42, 50, 31, null]],
-  ["Ponzoni", [7, 32, 0, 0, 8, null]],
-  ["Rebecca", [0, 12, 0, 0, 9, null]],
-  ["Renz", [0, 0, 39, 40, 21, null]],
-  ["Seif Serag", [1, 0, 39, 45, 51, null]],
-  ["Stefy", [2, 35, 36, 61, 38, null]],
-  ["Tito", [7, 29, 0, 40, 20, null]],
-  ["Volontè", [0, 0, 0, 50, 32, null]],
-  ["Zanolli", [0, 34, 39, 47, 8, null]],
-  ["Kevin", [0, 0, 0, 43, 0, null]]
+  ["Cilia", [7, 31, 48, 53, 0, 0, null]],
+  ["Clizia", [7, 12, 33, 45, 23, 0, null]],
+  ["Crucitti", [16, 18, 54, 0, 0, 0, null]],
+  ["Edo", [0, 0, 0, 0, 0, 0, null]],
+  ["Federica Uccella", [0, 0, 39, 0, 0, 0, null]],
+  ["Fiorucci", [2, 30, 0, 55, 7, 10, null]],
+  ["Francesco de Mayda", [0, 0, 48, 39, 23, 10, null]],
+  ["Iacopo", [0, 0, 0, 0, 0, 0, null]],
+  ["Mirabile", [0, 15, 42, 41, 0, 0, null]],
+  ["Nancy", [5, 56, 30, 43, 0, 0, null]],
+  ["Papetti", [0, 43, 51, 54, 58, 10, null]],
+  ["Pavin", [3, 13, 33, 0, 0, 0, null]],
+  ["Peditto", [11, 45, 45, 43, 63, 10, null]],
+  ["Pinto", [2, 7, 42, 47, 11, 0, null]],
+  ["Pomer", [2, 22, 42, 50, 31, 0, null]],
+  ["Ponzoni", [7, 32, 0, 0, 8, 0, null]],
+  ["Rebecca", [0, 12, 0, 0, 9, 10, null]],
+  ["Renz", [0, 0, 39, 40, 21, 0, null]],
+  ["Seif Serag", [1, 0, 39, 45, 51, 10, null]],
+  ["Stefy", [2, 35, 36, 61, 38, 0, null]],
+  ["Tito", [7, 29, 0, 40, 20, 0, null]],
+  ["Volontè", [0, 0, 0, 50, 32, 0, null]],
+  ["Zanolli", [0, 34, 39, 47, 8, 10, null]],
+  ["Kevin", [0, 0, 0, 43, 0, 0, null]]
 ];
 const OGGETTI = { "Clizia": "fotocamera" };   // oggetto in mano al Funko (per ora: fotocamera)
 const AMBIENTI = {   // ambiente di ogni partecipante (scegli tra: tokyo, palestra, montagna, mare, campagna, mercatini, milano, ufficio, stalla, castello, orto, forno, magia, inverno)
@@ -1198,150 +1218,23 @@ vC.addEventListener("click", () => setView(true));
   });
 })();
 
-/* ---------- La storia a staffetta ---------- */
-(function storia() {
-  const cfg = CONFIG.storia || {};
-  const box = document.getElementById("storiaBox");
-  if (!box) return;
-  if (!cfg.url) {
-    box.appendChild(el("p", "st-note", "Prossimamente: una storia a staffetta scritta da tutti. Tieni d’occhio questa sezione!"));
-    return;
-  }
-  const MAXC = 500;
-  let stato = null, nome = "", scelta = null, bozza = "", msg = null, invio = false;
 
-  const chiusaLocale = () => cfg.scadenzaISO && Date.now() >= new Date(cfg.scadenzaISO).getTime();
-  const MSG = {
-    scaduto: "Tempo scaduto: le storie sono chiuse.",
-    piena: "Questa storia ha già raggiunto 6 pezzi: scegline un’altra.",
-    gia_scritto: "Hai già scritto il tuo pezzo: si può una volta sola.",
-    nome_non_valido: "Nome non riconosciuto: scegli il tuo dall’elenco.",
-    testo_non_valido: "Il testo deve avere da 1 a 500 caratteri.",
-    cambiato: "Nel frattempo qualcuno ha scritto: leggi il nuovo pezzo precedente e adatta il tuo (il testo è ancora qui).",
-    errore: "Qualcosa non ha funzionato. Riprova tra poco."
-  };
-
-  async function carica() {
-    try {
-      const r = await fetch(cfg.url, { method: "GET" });
-      const d = await r.json();
-      if (!d.ok) throw new Error(d.codice);
-      stato = d;
-    } catch (e) {
-      stato = null;
-      msg = { t: "err", s: "Non riesco a collegarmi alla storia. Ricarica la pagina tra poco." };
-    }
-    render();
-  }
-
-  async function invia() {
-    const s = stato.storie.find(x => x.id === scelta);
-    invio = true; msg = null; render();
-    try {
-      const r = await fetch(cfg.url, {
-        method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ nome: nome, storia: scelta, testo: bozza, attesi: s.scritti })
-      });
-      const d = await r.json();
-      if (d.ok) {
-        msg = { t: "ok", s: "Grazie! Il tuo pezzo è stato inviato (posizione " + d.posizione + " su " + s.max + "). Non si può modificare." };
-        bozza = ""; scelta = null;
-      } else {
-        msg = { t: "err", s: MSG[d.codice] || MSG.errore };
-      }
-    } catch (e) {
-      msg = { t: "err", s: MSG.errore };
-    }
-    invio = false;
-    await carica();
-  }
-
-  function render() {
-    box.textContent = "";
-    if (!stato) { if (msg) box.appendChild(el("p", "st-msg " + msg.t, msg.s)); return; }
-
-    if (stato.chiusa) {
-      box.appendChild(el("p", "st-lead", "Le storie sono concluse. Ecco come sono andate."));
-      stato.storie.forEach(s => {
-        const w = el("div", "st-full");
-        w.appendChild(el("h3", "", s.titolo));
-        (s.completa || []).forEach(p => {
-          const para = el("p");
-          para.appendChild(el("small", "", p.nome));
-          para.appendChild(document.createTextNode(p.testo));
-          w.appendChild(para);
-        });
-        box.appendChild(w);
-      });
-      return;
-    }
-
-    const lead = el("p", "st-lead");
-    lead.innerHTML = "Quattro storie a staffetta: scegline una, leggi <b>solo il pezzo precedente</b> e continua (max 500 caratteri). Una sola volta a testa. A 6 pezzi la storia si blocca. Chi partecipa prende punti. Si chiude <b></b>.";
-    lead.querySelector("b:last-of-type").textContent = cfg.scadenzaTesto || "";
-    box.appendChild(lead);
-
-    const who = el("div", "st-who");
-    const lab = el("label", "", "Chi sei?"); lab.setAttribute("for", "stNome");
-    const sel = el("select", "st-select"); sel.id = "stNome";
-    sel.appendChild(new Option("Scegli il tuo nome", ""));
-    stato.partecipanti.forEach(n => {
-      const o = new Option(stato.hannoScritto.includes(n) ? n + " (ha già scritto)" : n, n);
-      o.disabled = stato.hannoScritto.includes(n);
-      sel.appendChild(o);
-    });
-    sel.value = nome;
-    sel.addEventListener("change", () => { nome = sel.value; msg = null; render(); });
-    who.append(lab, sel);
-    box.appendChild(who);
-
-    const giaScritto = !!nome && stato.hannoScritto.includes(nome);
-    const grid = el("div", "st-grid");
-    stato.storie.forEach(s => {
-      const c = el("div", "st-card" + (s.id === scelta ? " on" : ""));
-      c.appendChild(el("h3", "", s.titolo));
-      const pr = el("div", "st-prog");
-      for (let i = 0; i < s.max; i++) pr.appendChild(el("i", i < s.scritti ? "f" : ""));
-      c.appendChild(pr);
-      c.appendChild(el("small", "", s.piena ? "Completa: " + s.scritti + "/" + s.max : s.scritti + (s.scritti === 1 ? " pezzo su " : " pezzi su ") + s.max));
-      const b = el("button", "btn", s.piena ? "Completa" : "Continua questa");
-      b.type = "button";
-      b.disabled = s.piena || !nome || giaScritto || chiusaLocale();
-      b.addEventListener("click", () => { scelta = s.id; msg = null; render(); document.getElementById("stEditor").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" }); });
-      c.appendChild(b);
-      grid.appendChild(c);
-    });
-    box.appendChild(grid);
-
-    const ed = el("div", "st-editor"); ed.id = "stEditor";
-    const s = stato.storie.find(x => x.id === scelta);
-    if (s) {
-      ed.appendChild(el("h3", "", s.titolo));
-      const prev = el("div", "st-prev");
-      prev.appendChild(el("span", "", s.scritti === 0 ? "L’inizio della storia" : "Il pezzo precedente"));
-      prev.appendChild(document.createTextNode(s.ultimo));
-      ed.appendChild(prev);
-      const ta = el("textarea", "st-text"); ta.maxLength = MAXC; ta.value = bozza;
-      ta.setAttribute("aria-label", "Il tuo pezzo di storia"); ta.placeholder = "Continua la storia…";
-      const cnt = el("span", "st-count"); const upd = () => { cnt.textContent = ta.value.length + " / " + MAXC; cnt.className = "st-count" + (ta.value.length > MAXC - 40 ? " warn" : ""); };
-      ta.addEventListener("input", () => { bozza = ta.value; upd(); btn.disabled = invio || !ta.value.trim(); });
-      ed.appendChild(ta);
-      const row = el("div", "st-row");
-      const btn = el("button", "btn", invio ? "Invio in corso…" : "Invia il mio pezzo"); btn.type = "button";
-      btn.disabled = invio || !bozza.trim();
-      btn.addEventListener("click", invia);
-      row.append(cnt, btn); ed.appendChild(row);
-      ed.appendChild(el("small", "st-count", "Attenzione: una volta inviato, il pezzo non si può modificare e non puoi scrivere in altre storie."));
-      upd();
-    } else {
-      ed.appendChild(el("p", "st-lead", nome ? (giaScritto ? "Hai già scritto il tuo pezzo. Grazie!" : "Scegli una storia da continuare.") : "Scegli prima il tuo nome."));
-    }
-    if (msg) ed.appendChild(el("p", "st-msg " + msg.t, msg.s));
-    box.appendChild(ed);
-  }
-
-  box.appendChild(el("p", "st-note", "Caricamento della storia…"));
-  carica();
+/* ---------- Voce narrante (facoltativa, voce del browser) ---------- */
+(function () {
+  const CUES = {"1": [{"t": 3.36, "say": "Dublino, è venerdì e piove. In un piccolo pub, che suona musica rock assordante,"}, {"t": 16.38, "say": "una combriccola di quattro amici si ritrova dopo tanto tempo. Nonostante il legame profondo che li unisce, c'è imbarazzo."}, {"t": 26.02, "say": "A un certo punto entra un uomo vestito da mozzarella. Nessuno dice niente."}, {"t": 34.04, "say": "Passano trenta secondi."}, {"t": 40.05, "say": "L'uomo-mozzarella ordina una grappa. Poi Marco, raccogliendo tutto il coraggio, chiede: perché sei vestito da mozzarella?"}, {"t": 49.69, "say": "L'uomo risponde serio: e voi perché siete vestiti da persone che si stanno divertendo? Silenzio."}, {"t": 57.7, "say": "L'uomo-mozzarella si rovescia la grappa in faccia, paga, lascia un'abbondante mancia ed esce dal locale."}, {"t": 70.7, "say": "Marco sta per parlare, quando la cameriera mette sul banco, di fronte a lui, un piatto che certamente non aveva ordinato..."}], "2": [{"t": 3.37, "say": "Le onde del mare sbattono sulla sabbia, lente e regolari."}, {"t": 9.37, "say": "Lei, serafica, sfoglia il suo libro e sorseggia il suo Paloma,"}, {"t": 15.37, "say": "e controlla il telefono: non un messaggio, non una chiamata."}, {"t": 21.37, "say": "Nessuno sa che in realtà non è lì per rilassarsi, ma per un motivo ben preciso, che per ora preferisce tenere per sé."}, {"t": 30.73, "say": "Poi, all'improvviso, un'ombra si avvicina al suo ombrellone."}, {"t": 36.74, "say": "Alza lo sguardo dal libro, posa il bicchiere e..."}], "3": [{"t": 3.37, "say": "Da piccolo aveva i boccoli biondi e gli occhi azzurri e chiari, che gli davano un'aria angelica."}, {"t": 11.23, "say": "Questo viso pulito, l'innocenza, sono stati per anni il suo biglietto da visita."}, {"t": 17.94, "say": "A lui era concesso tutto: nessuno ci vedeva malizia, nemmeno nei gesti più sgarbati."}, {"t": 27.95, "say": "Se non che, un giorno, si è tinto i capelli di nero e si è fatto la permanente liscia."}, {"t": 39.95, "say": "Gli occhi ha deciso di tenerli azzurri e chiari, ma nessuno lo riconosceva più."}, {"t": 56.96, "say": "Era l'occasione perfetta per cambiare identità!"}], "4": [{"t": 3.36, "say": "La signora chiude la porta. Le tremano le mani dall'agitazione, fa fatica a centrare la serratura."}, {"t": 11.39, "say": "Prende l'ombrello, ma non lo apre. Cammina a passo svelto, o meglio, il passo più svelto che le sue ginocchia le consentono."}, {"t": 25.4, "say": "Dall'altro lato della strada, un uomo alla fermata dell'autobus la osserva perplesso: perché non apre l'ombrello sotto quel diluvio?"}, {"t": 35.88, "say": "Ma sotto la luce di un lampione, dal puntale non scivola acqua piovana: scivola una goccia densa, rosso scuro."}, {"t": 44.74, "say": "Proprio in quel momento, un urlo squarcia il silenzio del palazzo. L'uomo scatta in piedi,"}, {"t": 52.17, "say": "ma una volta girato l'angolo, la signora è come svanita..."}, {"t": 58.19, "say": "La signora si ritrova in una stanza con altre persone, tutte intorno a quella che sembra una sfera nera."}, {"t": 66.61, "say": "La sfera si apre: dentro ci sono delle tute nere e delle armi."}, {"t": 72.62, "say": "La sfera comunica che sono tutte morte, e ora dovranno partecipare ad un gioco mortale."}, {"t": 79.83, "say": "Dovranno andare a caccia di alieni per la città e accumulare punti uccidendoli. A 100 punti potranno tornare in vita."}, {"t": 89.83, "say": "La signora, colpita da uno spirito di sopravvivenza che non sapeva di possedere, imbraccia un fucile laser e incita con la mano gli altri."}, {"t": 100.7, "say": "Tutti si riversano fuori a caccia di alieni, da intrappolare tra le luci al neon."}]};
+  if (!("speechSynthesis" in window)) { document.querySelectorAll(".voce").forEach(b => b.hidden = true); return; }
+  const synth = window.speechSynthesis;
+  document.querySelectorAll(".films video").forEach(v => {
+    const n = v.dataset.film, btn = document.querySelector('.voce[data-film="' + n + '"]');
+    let on = false, last = -1;
+    const say = t => { synth.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "it-IT"; u.rate = 1.05;
+      const vo = synth.getVoices().find(x => /^it/i.test(x.lang)); if (vo) u.voice = vo; synth.speak(u); };
+    const idx = () => { let k = -1; CUES[n].forEach((c, i) => { if (v.currentTime >= c.t - 0.1) k = i; }); return k; };
+    btn.addEventListener("click", () => { on = !on; btn.setAttribute("aria-pressed", on); last = -1; if (!on) synth.cancel(); });
+    v.addEventListener("timeupdate", () => { if (!on || v.paused) return; const k = idx(); if (k !== last) { last = k; if (k >= 0) say(CUES[n][k].say); } });
+    v.addEventListener("pause", () => { if (on) synth.cancel(); last = -1; });
+    v.addEventListener("seeked", () => { last = -1; if (on) synth.cancel(); });
+  });
 })();
 
 /* ---------- Neve ---------- */
