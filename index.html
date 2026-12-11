@@ -138,6 +138,7 @@
   h2::before { content: ""; width: 12px; height: 34px; background: repeating-linear-gradient(135deg, #fff 0 5px, #E23D4B 5px 10px); transform: skewX(-20deg); flex: none; }
 
   /* ---------- Giornate (tessere) ---------- */
+  .tiles[hidden] { display: none; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 28px; position: relative; z-index: 3; }
   .tile {
     cursor: pointer; text-align: left; border: 0;
@@ -511,7 +512,7 @@
     <figure class="fotopodio"><img src="podio.jpg" alt="Foto di gruppo del podio dei Giochi Invernali, con trofeo e premi" loading="lazy"><figcaption>Il podio</figcaption></figure>
   </section>
 
-  <div class="tiles" id="tiles"></div>
+  <div class="tiles" id="tiles" hidden></div>
 
   
 
