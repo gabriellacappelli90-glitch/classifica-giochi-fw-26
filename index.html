@@ -138,7 +138,7 @@
   h2::before { content: ""; width: 12px; height: 34px; background: repeating-linear-gradient(135deg, #fff 0 5px, #E23D4B 5px 10px); transform: skewX(-20deg); flex: none; }
 
   /* ---------- Giornate (tessere) ---------- */
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: -86px; position: relative; z-index: 3; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 28px; position: relative; z-index: 3; }
   .tile {
     cursor: pointer; text-align: left; border: 0;
     clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
@@ -156,7 +156,7 @@
   .tile.next { background: var(--lime); color: var(--night); }
   .tile.next .tn, .tile.next .ts { color: var(--night); }
   .tile:hover { filter: brightness(1.12); }
-  @media (max-width: 820px) { .tiles { margin-top: -70px; } }
+  @media (max-width: 820px) { .tiles { margin-top: 24px; } }
 
   /* ---------- Carte giocatore (stile card collezionabile) ---------- */
   .cardwrap { filter: drop-shadow(0 .55em .7em rgba(0, 0, 0, .5)); transition: transform .2s ease; display: inline-block; }
@@ -206,6 +206,23 @@
   .films figcaption { padding: .7rem 1rem; font-weight: 700; color: #fff8ec; }
   .films .voce { display:block; margin:.6rem 1rem 0; padding:.45rem .9rem; border:3px solid #f4c95d; border-radius:999px; background:#0b2a22; color:#fff8ec; font-weight:700; cursor:pointer; }
   .films .voce[aria-pressed="true"] { background:#f4c95d; color:#2a1a05; }
+  .lettera { background: #fffbe8; color: #2a1a12; border: 3px solid #f4c95d; border-radius: 16px; padding: 1.1rem 1.3rem; box-shadow: 6px 6px 0 rgba(0,0,0,.25); max-width: 46rem; margin: 0 0 1.2rem; }
+  .lettera p { margin: 0 0 .7rem; line-height: 1.5; }
+  .lettera .firma { margin: 1rem 0 0; font-weight: 700; text-align: right; }
+  .fotopodio { margin: 0; max-width: 46rem; }
+  .fotopodio img { display: block; width: 100%; height: auto; border: 4px solid #f4c95d; border-radius: 16px; }
+  .fotopodio figcaption { margin-top: .4rem; font-weight: 700; }
+  .auguri { position: relative; margin: 0; max-width: 460px; overflow: hidden; border: 4px solid #f4c95d; border-radius: 16px; }
+  .auguri img { display: block; width: 100%; height: auto; }
+  .auguri .parola { position: absolute; left: 47%; top: 67%; transform: translate(-50%, -50%); font: 400 clamp(34px, 9vw, 64px)/1 "Anton","Archivo Black",sans-serif; color: #ffe27a; -webkit-text-stroke: 7px #2a1a12; paint-order: stroke fill; white-space: nowrap; text-transform: uppercase; letter-spacing: .02em; pointer-events: none; }
+  .auguri .parola span { display: inline-block; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (prefers-reduced-motion: no-preference) {
+    .auguri .parola { animation: esce 5s ease-out infinite; }
+    .auguri .parola span { animation: lett 5s ease-out infinite; animation-delay: calc(var(--i) * .09s); }
+    @keyframes esce { 0% { transform: translate(-50%,-50%) scale(.05); opacity: 0; } 12% { opacity: 1; } 55% { transform: translate(-42%,-150%) scale(1.05) rotate(-6deg); } 85% { transform: translate(-38%,-170%) scale(1.08) rotate(4deg); opacity: 1; } 100% { transform: translate(-38%,-190%) scale(1.1); opacity: 0; } }
+    @keyframes lett { 0%,10% { transform: translateY(0) scale(.2); } 30% { transform: translateY(-12px) scale(1.25); } 50%,100% { transform: translateY(0) scale(1); } }
+  }
   .filmintro { margin: 0 0 1rem; }
   .fut .stats { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
   .fut .stats b { display: block; font: 800 1.15em/1 var(--display); font-variant-numeric: tabular-nums; }
@@ -461,6 +478,7 @@
   <div class="nav-in">
     <div class="brand"><span class="hex"><svg aria-hidden="true"><use href="#snowflake"/></svg></span><span class="t">Giochi Invernali</span></div>
     <div class="nav-links">
+      <a class="lnk" href="#fine">Fine</a>
       <a class="lnk" href="#podio">Podio</a>
       <a class="lnk" href="#classifica">Classifica</a>
       <a class="lnk" href="#giochi">Giochi</a>
@@ -475,14 +493,27 @@
   <div class="hero-in">
     <div>
       <h1>Giochi<br>Invernali</h1>
-      <div class="tag" id="tag">Classifica generale</div>
+      <div class="tag" id="tag">Classifica finale</div>
     </div>
     <aside class="next" id="next" aria-label="Prossimo gioco"></aside>
   </div>
 </header>
 
 <main>
+  <section id="fine" aria-labelledby="fineTitle">
+    <h2 id="fineTitle">I Giochi Invernali sono terminati.</h2>
+    <div class="lettera">
+      <p>Ciao Team!</p>
+      <p>Grazie per aver reso più leggero questo Q4! Non è scontato ed è stato bello.</p>
+      <p>Il prossimo anno tornerò con premi più fighi, giochi più interattivi e spero, con la stessa voglia di DISAGIO VERO.</p>
+      <p class="firma">Vostra Manager delle estensioni di Chrome</p>
+    </div>
+    <figure class="fotopodio"><img src="podio.jpg" alt="Foto di gruppo del podio dei Giochi Invernali, con trofeo e premi" loading="lazy"><figcaption>Il podio</figcaption></figure>
+  </section>
+
   <div class="tiles" id="tiles"></div>
+
+  
 
   <section id="podio" aria-labelledby="podiumTitle">
     <h2 id="podiumTitle">Podio</h2>
@@ -540,6 +571,14 @@
       <figure><video controls preload="metadata" playsinline data-film="4" src="film-4.mp4"></video><button class="voce" type="button" data-film="4">🔊 Voce narrante</button><figcaption>L’ombrello chiuso</figcaption></figure>
     </div>
   </section>
+  <section id="auguri" aria-labelledby="auguriTitle">
+    <h2 id="auguriTitle">Auguri</h2>
+    <figure class="auguri">
+      <img src="buonefeste.jpg" alt="Selfie con filtro: labbra enormi da cui escono gli auguri di buone feste" loading="lazy">
+      <div class="parola" aria-hidden="true"><span style="--i:0">B</span><span style="--i:1">U</span><span style="--i:2">O</span><span style="--i:3">N</span><span style="--i:4">E</span><span style="--i:5">&nbsp;</span><span style="--i:6">F</span><span style="--i:7">E</span><span style="--i:8">S</span><span style="--i:9">T</span><span style="--i:10">E</span><span style="--i:11">!</span></div>
+      <figcaption class="sr">Buone feste!</figcaption>
+    </figure>
+  </section>
 </main>
 
 <footer id="footer"></footer>
@@ -553,14 +592,14 @@
    ===================================================================== */
 const CONFIG = {
   sottotitolo: "Classifica generale",
-  aggiornamento: "10 dicembre 2026",      // es. "11 novembre 2026" (lascia vuoto per nasconderlo)
+  aggiornamento: "11 dicembre 2026",      // es. "11 novembre 2026" (lascia vuoto per nasconderlo)
   premiazione: "Incoronazione del vincitore venerdì 11 dicembre",
   storia: {
     url: "https://script.google.com/macros/s/AKfycbxHoqtYmyP_j2uEPYAFO9emwWK7kXJ9eIrYTcEnDLyX2XZcHhAqRTEzyBnjl-40_2e8aQ/exec",                                   // indirizzo dell'app web Google (si incolla dopo la distribuzione)
     scadenzaISO: "2026-12-10T14:00:00+01:00",  // giovedì 10 dicembre, ore 14:00
     scadenzaTesto: "giovedì 10 dicembre alle 14:00"
   },
-  premio: "Un montepremi: una scatola contenente da uno a millemila monete d’oro o punti Lafarmacia.",
+  premio: "",
   esempio: false
 };
 
@@ -619,7 +658,7 @@ const GIORNATE = [
   },
   {
     nome: "FINALISSIMA!",
-    giocato: false,
+    giocato: true,
     quando: "Venerdì 11 dicembre · Solo in presenza",
     quandoISO: "2026-12-11T13:00:00+01:00",
     intro: "Gioco dell’assurdo, per mettere alla prova il vostro pensiero laterale. E ovviamente ci sarà l’incoronazione del vincitore.",
@@ -629,30 +668,30 @@ const GIORNATE = [
 ];
 
 const PARTECIPANTI = [
-  ["Cilia", [7, 31, 48, 53, 0, 0, null]],
-  ["Clizia", [7, 12, 33, 45, 23, 0, null]],
-  ["Crucitti", [16, 18, 54, 0, 0, 0, null]],
-  ["Edo", [0, 0, 0, 0, 0, 0, null]],
-  ["Federica Uccella", [0, 0, 39, 0, 0, 0, null]],
-  ["Fiorucci", [2, 30, 0, 55, 7, 10, null]],
-  ["Francesco de Mayda", [0, 0, 48, 39, 23, 10, null]],
-  ["Iacopo", [0, 0, 0, 0, 0, 0, null]],
-  ["Mirabile", [0, 15, 42, 41, 0, 0, null]],
-  ["Nancy", [5, 56, 30, 43, 0, 0, null]],
-  ["Papetti", [0, 43, 51, 54, 58, 10, null]],
-  ["Pavin", [3, 13, 33, 0, 0, 0, null]],
-  ["Peditto", [11, 45, 45, 43, 63, 10, null]],
-  ["Pinto", [2, 7, 42, 47, 11, 0, null]],
-  ["Pomer", [2, 22, 42, 50, 31, 0, null]],
-  ["Ponzoni", [7, 32, 0, 0, 8, 0, null]],
-  ["Rebecca", [0, 12, 0, 0, 9, 10, null]],
-  ["Renz", [0, 0, 39, 40, 21, 0, null]],
-  ["Seif Serag", [1, 0, 39, 45, 51, 10, null]],
-  ["Stefy", [2, 35, 36, 61, 38, 0, null]],
-  ["Tito", [7, 29, 0, 40, 20, 0, null]],
-  ["Volontè", [0, 0, 0, 50, 32, 0, null]],
-  ["Zanolli", [0, 34, 39, 47, 8, 10, null]],
-  ["Kevin", [0, 0, 0, 43, 0, 0, null]]
+  ["Cilia", [7, 31, 48, 53, -5, 0, 5]],
+  ["Clizia", [7, 12, 33, 45, 23, 0, 0]],
+  ["Crucitti", [16, 18, 54, 0, -5, 0, 0]],
+  ["Edo", [0, 0, 0, 0, -5, 0, 0]],
+  ["Federica Uccella", [0, 0, 39, 0, -5, 0, 0]],
+  ["Fiorucci", [2, 30, 0, 55, 7, 19, 5]],
+  ["Francesco de Mayda", [0, 0, 48, 39, 23, 10, 5]],
+  ["Iacopo", [0, 0, 0, 0, -5, 0, 0]],
+  ["Mirabile", [0, 15, 42, 41, 18, 0, 0]],
+  ["Nancy", [5, 56, 30, 43, -5, 0, 0]],
+  ["Papetti", [0, 43, 51, 54, 58, 10, 35]],
+  ["Pavin", [3, 0, 33, 0, -5, 0, 0]],
+  ["Peditto", [11, 45, 45, 43, 63, 10, 30]],
+  ["Pinto", [2, 7, 42, 47, 11, 0, 0]],
+  ["Pomer", [2, 22, 42, 50, 31, 0, 0]],
+  ["Ponzoni", [7, 32, 0, 0, 8, 0, 0]],
+  ["Rebecca", [1, 12, 0, 0, 9, 10, 0]],
+  ["Renz", [0, 0, 39, 40, 21, 0, 0]],
+  ["Seif Serag", [1, 0, 39, 45, 51, 10, 25]],
+  ["Stefy", [2, 35, 36, 61, 38, 0, 5]],
+  ["Tito", [7, 29, 0, 40, 20, 0, 0]],
+  ["Volontè", [0, 0, 0, 50, 32, 0, 0]],
+  ["Zanolli", [0, 34, 39, 47, 8, 10, 5]],
+  ["Kevin", [0, 0, 0, 43, -5, 0, 0]]
 ];
 const OGGETTI = { "Clizia": "fotocamera" };   // oggetto in mano al Funko (per ora: fotocamera)
 const AMBIENTI = {   // ambiente di ogni partecipante (scegli tra: tokyo, palestra, montagna, mare, campagna, mercatini, milano, ufficio, stalla, castello, orto, forno, magia, inverno)
@@ -666,7 +705,7 @@ const AMBIENTI = {   // ambiente di ogni partecipante (scegli tra: tokyo, palest
   "Iacopo": "inverno",
   "Mirabile": "milano",
   "Nancy": "castello",
-  "Papetti": "mare",
+  "Papetti": "montagna",
   "Pavin": "campagna",
   "Peditto": "tokyo", //"montagna",
   "Pinto": "palestra", //"forno",
